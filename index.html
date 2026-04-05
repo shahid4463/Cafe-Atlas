@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Luxury Cafe</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div class="cursor"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <h1>Luxury Cafe</h1>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar glass">
+  <h2>Luxury Cafe</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <video autoplay muted loop class="video-bg">
+    <source src="https://cdn.coverr.co/videos/coverr-coffee-shop-people-5176/1080p.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay">
+    <h1>Luxury Coffee Experience</h1>
+    <p>Feel the Aroma • Taste the Class</p>
+    <button class="btn" onclick="openMenu()">View Menu</button>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section reveal">
+  <h2>Our Story</h2>
+  <p>Premium cafe experience with handcrafted beverages and luxury ambience.</p>
+</section>
+
+<!-- PARALLAX -->
+<section class="parallax" data-speed="0.5">
+  <h2>Pure Taste</h2>
+</section>
+
+<!-- MENU -->
+<section class="section reveal" id="menu">
+  <h2>Our Menu</h2>
+
+  <div class="menu">
+    <div class="card">Espresso - ₹150</div>
+    <div class="card">Cappuccino - ₹200</div>
+    <div class="card">Cold Coffee - ₹180</div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section reveal" id="gallery">
+  <h2>Gallery</h2>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348">
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact reveal" id="contact">
+  <h2>Visit Us</h2>
+  <p>Mohali, Punjab</p>
+  <p>+91 9876543210</p>
+</section>
+
+<!-- MENU POPUP -->
+<div id="menuPopup" class="popup">
+  <div class="popup-content glass">
+    <span class="close" onclick="closeMenu()">×</span>
+    <h2>Full Menu</h2>
+    <p>Espresso - ₹150</p>
+    <p>Cappuccino - ₹200</p>
+    <p>Cold Coffee - ₹180</p>
+  </div>
+</div>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/919876543210" class="whatsapp">💬</a>
+
+<!-- SCRIPT -->
+<script>
+  // LOADER
+  window.onload = () => {
+    document.getElementById("loader").style.display = "none";
+  };
+
+  // MENU POPUP
+  function openMenu() {
+    document.getElementById("menuPopup").style.display = "flex";
+  }
+
+  function closeMenu() {
+    document.getElementById("menuPopup").style.display = "none";
+  }
+
+  // SCROLL REVEAL + PARALLAX
+  const reveals = document.querySelectorAll(".reveal");
+
+  window.addEventListener("scroll", () => {
+
+    reveals.forEach((el) => {
+      const windowHeight = window.innerHeight;
+      const elementTop = el.getBoundingClientRect().top;
+
+      if (elementTop < windowHeight - 100) {
+        el.classList.add("active");
+      }
+    });
+
+    // PARALLAX
+    document.querySelectorAll(".parallax").forEach(el => {
+      const speed = el.getAttribute("data-speed");
+      el.style.backgroundPositionY = window.scrollY * speed + "px";
+    });
+  });
+
+  // CUSTOM CURSOR
+  const cursor = document.querySelector(".cursor");
+
+  document.addEventListener("mousemove", e => {
+    cursor.style.top = e.clientY + "px";
+    cursor.style.left = e.clientX + "px";
+  });
+</script>
+
+</body>
+</html>
